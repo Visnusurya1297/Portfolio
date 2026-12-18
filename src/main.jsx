@@ -1,9 +1,8 @@
 import React from 'react';
-import { createRoot, flushSync } from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 
 const rootElement = document.getElementById('root');
-
-console.log('Root:', rootElement);
 
 const root = createRoot(rootElement);
 
@@ -15,4 +14,4 @@ flushSync(() => {
   );
 });
 
-console.log('After render:', rootElement.innerHTML);
+console.log('Rendered HTML:', rootElement.innerHTML);
