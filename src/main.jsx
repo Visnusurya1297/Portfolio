@@ -1,35 +1,18 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, flushSync } from 'react-dom/client';
 
-function renderApp() {
-  const rootElement = document.getElementById('root');
+const rootElement = document.getElementById('root');
 
-  console.log('DOM ready:', document.readyState);
-  console.log('Root element:', rootElement);
-  console.log('Is HTML element:', rootElement instanceof HTMLElement);
+console.log('Root:', rootElement);
 
-  if (!rootElement) {
-    console.error('Root element is missing!');
-    return;
-  }
+const root = createRoot(rootElement);
 
-  try {
-    const root = createRoot(rootElement);
+flushSync(() => {
+  root.render(
+    <h1 style={{ color: 'red', background: 'white', padding: '50px' }}>
+      REACT RENDER TEST
+    </h1>
+  );
+});
 
-    root.render(
-      <h1 style={{ color: 'red', padding: '50px' }}>
-        REACT IS WORKING!
-      </h1>
-    );
-
-    console.log('React render called successfully');
-  } catch (error) {
-    console.error('React initialization failed:', error);
-  }
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', renderApp, { once: true });
-} else {
-  renderApp();
-}
+console.log('After render:', rootElement.innerHTML);
