@@ -1,16 +1,13 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-
-const root = createRoot(document.getElementById('root'));
-
-root.render(
-  <div style={{
-    background: 'white',
-    color: 'black',
-    minHeight: '100vh',
-    padding: '50px'
-  }}>
-    <h1>React is Working!</h1>
-    <p>Vercel deployment test successful.</p>
+document.body.innerHTML = `
+  <div style="
+    background: yellow;
+    color: black;
+    padding: 50px;
+    min-height: 100vh;
+    font-size: 30px;
+  ">
+    JAVASCRIPT IS WORKING!
   </div>
-);
+`;
+
+console.log("MAIN.JSX EXECUTED SUCCESSFULLY");
