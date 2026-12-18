@@ -1,5 +1,6 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
   entry: './src/main.jsx',
@@ -39,6 +40,14 @@ module.exports = {
     inject: 'body',
     scriptLoading: 'defer'
   }),
+   new CopyPlugin({
+    patterns: [
+      {
+        from: path.resolve(__dirname, 'public'),
+        to: path.resolve(__dirname, 'dist')
+      }
+    ]
+  })
 ],
   devServer: {
     static: {
