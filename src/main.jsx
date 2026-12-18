@@ -1,26 +1,35 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
-console.log("React:", React);
-console.log("createRoot:", createRoot);
-
 const rootElement = document.getElementById('root');
 
-console.log("Root element:", rootElement);
+console.log('1. Root element:', rootElement);
 
-const root = createRoot(rootElement);
+try {
+  const root = createRoot(rootElement);
+  console.log('2. React root created');
 
-root.render(
-  React.createElement(
-    'h1',
-    {
-      style: {
-        color: 'black',
-        backgroundColor: 'white',
-        padding: '50px',
-        minHeight: '100vh'
-      }
-    },
-    'REACT IS WORKING!'
-  )
-);
+  root.render(
+    React.createElement(
+      'h1',
+      {
+        style: {
+          color: 'red',
+          background: 'white',
+          padding: '50px',
+          fontSize: '40px'
+        }
+      },
+      'REACT RENDER TEST'
+    )
+  );
+
+  console.log('3. Render called');
+
+  setTimeout(() => {
+    console.log('4. Rendered HTML:', rootElement.innerHTML);
+  }, 1000);
+
+} catch (error) {
+  console.error('REACT ERROR:', error);
+}
