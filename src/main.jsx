@@ -1,15 +1,16 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import './styles/portfolio.css';
-import { store } from './store/store';
-import App from './App';
 
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <App />
-    </Provider>
-  </React.StrictMode>
+const root = createRoot(document.getElementById('root'));
+
+root.render(
+  <div style={{
+    background: 'white',
+    color: 'black',
+    minHeight: '100vh',
+    padding: '50px'
+  }}>
+    <h1>React is Working!</h1>
+    <p>Vercel deployment test successful.</p>
+  </div>
 );
