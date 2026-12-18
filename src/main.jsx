@@ -1,17 +1,16 @@
+
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { flushSync } from 'react-dom';
+import { Provider } from 'react-redux';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './styles/portfolio.css';
+import { store } from './store/store';
+import App from './App';
 
-const rootElement = document.getElementById('root');
-
-const root = createRoot(rootElement);
-
-flushSync(() => {
-  root.render(
-    <h1 style={{ color: 'red', background: 'white', padding: '50px' }}>
-      REACT RENDER TEST
-    </h1>
-  );
-});
-
-console.log('Rendered HTML:', rootElement.innerHTML);
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </React.StrictMode>
+);
