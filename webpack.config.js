@@ -29,11 +29,13 @@ module.exports = {
       },
     ],
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: './index.html',
-    }),
-  ],
+ plugins: [
+  new HtmlWebpackPlugin({
+    template: './index.html',
+    inject: 'body',
+    scriptLoading: 'defer'
+  }),
+],
   devServer: {
     static: {
       directory: path.join(__dirname, 'public'),
