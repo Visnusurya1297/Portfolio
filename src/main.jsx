@@ -1,35 +1,27 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 
 const rootElement = document.getElementById('root');
 
-console.log('1. Root element:', rootElement);
-
 try {
   const root = createRoot(rootElement);
-  console.log('2. React root created');
 
-  root.render(
-    React.createElement(
-      'h1',
-      {
-        style: {
-          color: 'red',
-          background: 'white',
-          padding: '50px',
-          fontSize: '40px'
-        }
-      },
-      'REACT RENDER TEST'
-    )
-  );
+  flushSync(() => {
+    root.render(
+      <h1 style={{
+        color: 'red',
+        background: 'white',
+        padding: '50px',
+        fontSize: '40px'
+      }}>
+        REACT RENDER SUCCESSFUL!
+      </h1>
+    );
+  });
 
-  console.log('3. Render called');
-
-  setTimeout(() => {
-    console.log('4. Rendered HTML:', rootElement.innerHTML);
-  }, 1000);
+  console.log('Rendered HTML:', rootElement.innerHTML);
 
 } catch (error) {
-  console.error('REACT ERROR:', error);
+  console.error('REACT RENDER ERROR:', error);
 }
